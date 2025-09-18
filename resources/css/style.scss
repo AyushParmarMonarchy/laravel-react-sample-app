@@ -1,0 +1,187 @@
+
+$textColor : aliceblue;
+$hoverText : aqua;
+.layoutBody {
+    background-color: #414141 !important;
+}
+
+.normalText {
+    color: $textColor;
+}
+.dropdownLayout {
+    color: $textColor;
+}
+.dropdownLayout:hover {
+    color: $hoverText;
+}
+
+.headerText {
+    color: $textColor ;
+    font-weight: 900;
+}
+.headerText:hover {
+    color: $hoverText;
+    font-weight: 200;
+    transform: translateY(-2px);
+}
+
+.textColor {
+    color: $textColor;
+    transition: all 0.2s ease-in-out;
+}
+
+.textColor:hover {
+    color: $hoverText;
+    transform: translateY(-5px);
+}
+
+.theadText {
+    color: $textColor;
+    font-weight: bolder;
+    background-color: #41414194;  
+}
+.thText:hover {
+    color: $hoverText;
+    font-weight: 100;
+}
+
+.tbodyText {
+    color: $textColor;
+    font-weight: 100;
+    background-color: #a39e9e87;
+}
+
+.tbodyTrText:hover {
+    color: $hoverText;
+    font-weight: 500;
+    transform: scale(1.01);
+}
+
+.table td, .table th {
+  white-space: nowrap;
+}
+
+.taskHeader {
+    align-items: center;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.navLink:focus {
+    outline: none;
+    box-shadow: none;
+}
+.mainContent {
+    background-color: #999595ab;
+}
+
+.formModal {
+    background-color: #999595ab;
+}
+
+.formContent {
+    background-color: #999595f5;
+    display: block;
+    justify-content: end;
+    align-items: center;
+    padding: 25px;
+    max-width: 800px;
+    width: 100%;
+}
+
+
+.closeModelBtn {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+    margin-top: 10px;
+}
+.closeModelBtn button {
+    margin-left: 20px ;
+}
+
+.formContent h2 {
+    font-weight: bolder;
+    text-align: center;
+}
+
+.inputFiled {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;  
+    width: 100%; 
+}
+.inputFiled label{
+    font-weight: bolder;
+}
+
+.inputError {
+    display: block;
+}
+
+.input-filed label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+}
+
+/* Input, select, file styling */
+.input-filed input[type="text"],
+.input-filed input[type="email"],
+.input-filed input[type="date"],
+.input-filed input[type="file"],
+.input-filed textarea,
+.input-filed select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    background: #f9f9f9;
+}
+
+.input-filed input:focus,
+.input-filed select:focus {
+    border-color: #0d6efd;
+    outline: none;
+    background: $textColor;
+}
+
+.data-view {
+    display: flex;
+    justify-content: space-between;
+    color: $textColor;
+    align-items: center;
+    margin:  5px;
+    padding-bottom: 5px;
+}
+
+.data-view label {
+    font-weight: bolder;
+}
+
+.data-head {
+    display: flex;
+    justify-content: center;
+    font-weight: bolder;
+    color: $textColor;
+}
+
+.close-btn {
+    display: flex;
+    justify-content: end;
+    margin-top: 15px;
+}
+
+.textarea {
+    width: "100%";
+    height: "200px";
+    padding: "10px 12px";
+    border: "1px solid #ccc";
+    border-radius: "6px";
+    font-size: "14px";
+    background: "transparent";
+    color: "#fff";
+}

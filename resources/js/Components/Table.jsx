@@ -5,37 +5,80 @@ export default class Table extends React.Component {
         super(props);
     }
 
-    getTableRow(data, index) {
+    getTableRow(data, rowIndex) {
+        const {tableHeaders, onView, onDelete, onEdit} = this.props;
         return (
-            <tr key={index}>
-                {this.props.tableHeaders.map(function (header, index) {
+            <tr key={rowIndex} className='tbodyTrText'>
+                {tableHeaders.map((header, colIndex) => {
                     let value = data;
+
                     if (header.index) {
                         value = data[header.index];
                     }
 
                     if (header.callback) {
-                        value = header.callback(value);
+                        value = header.callback(value,data);
                     }
 
-                    return <td className="px-4 py-4 whitespace-nowrap" key={index}>{value}</td>;
+                    return (
+                        <>
+                            <td className="px-4 py-4 text-nowrap " key={colIndex}>
+                                {React.isValidElement(value) ? value : String(value)}
+                            </td>                        
+                        </>
+                    );
                 })}
+                <td className="py-2 px-4 text-center space-x-2">
+                    <button
+                        onClick={() => onView(data)}
+                        className="bg-blue-500 text-white px-2 py-1 rounded"
+                    >
+                        View
+                    </button>
+                    <button
+                        onClick={() => onEdit(data)}
+                        className="bg-green-500 text-white px-2 py-1 rounded"
+                    >
+                        Edit
+                    </button>
+                    <button
+                        onClick={() => onDelete(data.id)}
+                        className="bg-red-500 text-white px-2 py-1 rounded"
+                    >
+                        Delete
+                    </button>
+                </td>
             </tr>
         );
     }
 
     render() {
+        const { tableHeaders, tableData } = this.props;
+
+        if (!tableData || tableData.length === 0) {
+            return <p className="textColor ">No data available</p>;
+        }
+
         return (
-            <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-200">
-                    <tr>{this.props.tableHeaders.map(function (header, index) {
-                        return <th className="py-3.5 px-4 text-left" key={index}>{header.label}</th>;
-                    })}</tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                    {this.props.tableData.map(this.getTableRow.bind(this))}
-                </tbody>
-            </table>
+            <div className='table-responsive'>
+                <table className="min-w-full ">
+                    <thead className="theadText ">
+                        <tr>
+                            {tableHeaders.map((header, index) => (
+                                <th className="py-3.5 px-4 text-left thText text-nowrap" key={index}>
+                                    {header.label}
+                                </th>
+                            ))}
+                            <th className="py-3.5 px-4 text-left thText text-nowrap">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody className="tbodyText ">
+                        {tableData.map((row, rowIndex) => this.getTableRow(row, rowIndex))}
+                    </tbody>
+                </table>
+            </div>
         );
     }
 }

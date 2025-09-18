@@ -1,6 +1,7 @@
 import Navigation from '@/Components/Navigation';
 import Spinner from '@/Components/Spinner';
-import { BatchApiService } from '@/Services';
+import Authenticated from '@/Layouts/AuthenticatedLayout';
+
 import { Head } from '@inertiajs/react';
 import React from 'react';
 
@@ -17,7 +18,7 @@ export default class Reports extends React.Component {
     exportInventoryCSV = async () => {
         this.setState({ isExporting: true });
 
-        const response = await BatchApiService.exportInventory();
+        // const response = await BatchApiService.exportInventory();
         const csvData = this.convertToCSV(response.data.data);
         this.downloadCSV(csvData, `inventory-export-${new Date().toISOString()}.csv`);
         this.setState({ 
@@ -75,16 +76,20 @@ export default class Reports extends React.Component {
     }
 
     render() {
+        const {auth} = this.props;
         return (
-            <>
+            < Authenticated
+                user={auth.user}
+                header={<h2 className="font-semibold text-xl headerText leading-tight">Reports</h2>}
+            >
                 <Head title="Inventory Export" />
-                <Navigation />
+                {/* <Navigation /> */}
                 <div className="container mx-auto p-5">
-                    <div className="content col-span-3 grid-col-3 rounded bg-gray-100 shadow-lg p-4">
+                    <div className="content col-span-3 grid-col-3 rounded mainContent shadow-lg p-4">
                         <h2 className="text-xl font-bold mb-6">Inventory Export Tool</h2>
                         
                         <div className="mb-6">
-                            <p className="text-gray-600 mb-4">
+                            <p className="normalText mb-4">
                                 Export a complete CSV file containing all inventory items across all pages. 
                                 This operation may take a few moments to complete.
                             </p>
@@ -122,7 +127,7 @@ export default class Reports extends React.Component {
 
                     </div>
                 </div>
-            </>
+            </Authenticated>
         );
     }
 } 

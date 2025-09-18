@@ -1,7 +1,8 @@
 import Navigation from '@/Components/Navigation';
 import Spinner from '@/Components/Spinner';
 import Table from '@/Components/Table';
-import { ApiService } from '@/Services';
+import Authenticated from '@/Layouts/AuthenticatedLayout';
+
 
 import { Head } from '@inertiajs/react';
 import React from 'react';
@@ -75,9 +76,9 @@ export default class List extends React.Component {
     }
 
     loadOrders() {
-        ApiService.getOrders({
-            limit: 5
-        }).then(this.handleOrdersResponse.bind(this));
+        // ApiService.getOrders({
+        //     limit: 5
+        // }).then(this.handleOrdersResponse.bind(this));
     }
 
     handleOrdersResponse(response) {
@@ -96,8 +97,8 @@ export default class List extends React.Component {
             isOrdersLoading: true,
         });
 
-        ApiService.updateOrder(orderId, newOrderData)
-            .then(this.loadOrders.bind(this));
+        // ApiService.updateOrder(orderId, newOrderData)
+        //     .then(this.loadOrders.bind(this));
     }
 
     hasOrders() {
@@ -105,12 +106,16 @@ export default class List extends React.Component {
     }
 
     render() {
+        const { auth } = this.props; 
         return (
-           <>
+           < Authenticated
+                user={auth.user}
+                header={<h2 className="font-semibold text-xl headerText leading-tight">Lists</h2>}
+           >
                 <Head title="Order List" />
-                <Navigation />
+                {/* <Navigation /> */}
                 <div className="container mx-auto p-5">
-                    <div className="content col-span-3 grid-col-3 rounded bg-gray-100 shadow-lg p-4">
+                    <div className="content col-span-3 grid-col-3 rounded mainContent shadow-lg p-4">
                         <h2 className="text-xl font-bold mb-6">List of Orders</h2>
                             {
                                 this.state.isOrdersLoading
@@ -129,7 +134,7 @@ export default class List extends React.Component {
                             }
                     </div>
                 </div>
-            </>
+            </Authenticated>
         );
     }
 }

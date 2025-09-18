@@ -1,7 +1,7 @@
 import Navigation from '@/Components/Navigation';
 import Spinner from '@/Components/Spinner';
 import Table from '@/Components/Table';
-import { ApiService } from '@/Services';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 
 import { Head } from '@inertiajs/react';
 import React from 'react';
@@ -84,46 +84,20 @@ export default class Inventory extends React.Component {
         };
     }
 
-    componentDidMount() {
-        this.loadInventory();
-    }
-
-    loadInventory() {
-        ApiService.getResourceCollection('v3/inventory/locations/1/items', {
-            limit: 5,
-            page: 1
-        })
-            .then(this.handleInventoryResponse.bind(this))
-    }
-
-    handleInventoryResponse(response) {
-        this.setState({
-            isLoading: false,
-            inventory: response.data
-        });
-    }
-
-    hasInventory() {
-        return (this.state.inventory.data.length > 0);
-    }
-
-    handlePageChange = (newPage) => {
-        this.setState({ isLoading: true });
-        ApiService.getResourceCollection('v3/inventory/locations/1/items', {
-            limit: 5,
-            page: newPage
-        }).then(this.handleInventoryResponse.bind(this))
-    };
+   
 
     render() {
         const { pagination } = this.state.inventory.meta;
-        
+        const { auth } = this.props; 
         return (
-            <>
+            <AuthenticatedLayout 
+                user={auth.user}
+                header={<h2 className="font-semibold text-xl headerText leading-tight">Inventory</h2>}
+            >
                 <Head title="Inventory List" />
-                <Navigation />
+                {/* <Navigation /> */}
                 <div className="container mx-auto p-5">
-                    <div className="content col-span-3 grid-col-3 rounded bg-gray-100 shadow-lg p-4">
+                    <div className="content col-span-3 grid-col-3 rounded mainContent shadow-lg p-4">
                         <div className="flex justify-between items-center mb-6">
                             <h2 className="text-xl font-bold">Inventory Levels</h2>
                             
@@ -155,7 +129,7 @@ export default class Inventory extends React.Component {
                                             className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ${
                                                 !pagination.links.previous 
                                                     ? 'bg-gray-100 text-gray-400'
-                                                    : 'bg-white text-gray-700 hover:bg-gray-50'
+                                                    : 'mainContent text-gray-700 hover:bg-gray-50'
                                             }`}
                                         >
                                             Previous
@@ -166,7 +140,7 @@ export default class Inventory extends React.Component {
                                             className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ${
                                                 !pagination.links.next
                                                     ? 'bg-gray-100 text-gray-400'
-                                                    : 'bg-white text-gray-700 hover:bg-gray-50'
+                                                    : 'mainContent text-gray-700 hover:bg-gray-50'
                                             }`}
                                         >
                                             Next
@@ -198,7 +172,7 @@ export default class Inventory extends React.Component {
                                                         className={`px-3 py-1 rounded ${
                                                             isCurrentPage
                                                                 ? 'bg-blue-600 text-white'
-                                                                : 'bg-white text-gray-700 hover:bg-gray-50'
+                                                                : 'mainContent text-gray-700 hover:bg-gray-50'
                                                         }`}
                                                     >
                                                         {pageNum}
@@ -216,7 +190,7 @@ export default class Inventory extends React.Component {
                         )}
                     </div>
                 </div>
-            </>
+            </AuthenticatedLayout>
         );
     }
 } 

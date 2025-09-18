@@ -1,6 +1,7 @@
 import Navigation from '@/Components/Navigation';
 import Spinner from '@/Components/Spinner';
-import { ApiService } from '@/Services';
+import Authenticated from '@/Layouts/AuthenticatedLayout';
+
 
 import { Head } from '@inertiajs/react';
 import React from 'react';
@@ -15,11 +16,6 @@ export default class Home extends React.Component {
             catalogSummary: {},
             storeInfo: {},
         };
-    }
-
-    componentDidMount() {
-        ApiService.getResourceEntry('v2/store').then(this.handleStoreInfoResponse.bind(this));
-        ApiService.getResourceEntry('v3/catalog/summary').then(this.handleCatalogSummaryResponse.bind(this));
     }
 
     handleStoreInfoResponse(response) {
@@ -54,17 +50,21 @@ export default class Home extends React.Component {
                 format: "currency",
             },
         ];
+        const { auth } = this.props; 
         return (
-            <>
+            <Authenticated 
+                user={auth.user}
+                header={<h2 className="font-semibold text-xl headerText leading-tight">Dashboard</h2>}
+            >
                 <Head title="Home" />
-                <Navigation />
+                {/* <Navigation /> */}
                 <div className="container mx-auto p-5">
                     <div className="grid grid-cols-4 gap-4">
-                        <div className="content col-span-3 grid-col-3 rounded bg-gray-100 shadow-lg p-4">
+                        <div className="content col-span-3 grid-col-3 rounded mainContent shadow-lg p-4">
                             <h2 className="text-xl font-bold mb-6">This is the Home Page.</h2>
                             <div className="grid grid-cols-3 gap-4">
                                 {fieldsInSummary.map(function (summaryItem, index) {
-                                    return <div className="max-w-sm rounded overflow-hidden shadow-lg px-6 py-4 bg-white" key={index}>
+                                    return <div className="max-w-sm rounded overflow-hidden shadow-lg px-6 py-4 mainContent" key={index}>
                                         <h3 className="font-bold text-xl mb-2">
                                             {summaryItem.label}
                                         </h3>
@@ -88,7 +88,7 @@ export default class Home extends React.Component {
                                 }.bind(this))}
                             </div>
                         </div>
-                        <div className="sidebar rounded bg-gray-100 shadow-lg p-4">
+                        <div className="sidebar rounded mainContent shadow-lg p-4">
                             <h2 className="text-xl font-bold mb-6">This is a Side Bar.</h2>
                             {
                                 this.state.isStoreInfoLoading
@@ -120,7 +120,7 @@ export default class Home extends React.Component {
                         </div>
                     </div>
                 </div>
-            </>
+            </Authenticated>
         );
     }
 }
