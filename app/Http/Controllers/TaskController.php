@@ -12,6 +12,11 @@ class TaskController extends Controller
     public function show() 
     {
         $task = Task::orderBy('id','desc')->get();
+
+        foreach ($task as $tasks) {
+            $tasks->created_date = $tasks->created_at->format('d-m-Y H:i');
+            $tasks->updated_date = $tasks->updated_at->format('d-m-Y H:i');
+        }
         return Inertia::render('Task',[
             'tasks' => $task ,
         ]);

@@ -30,7 +30,6 @@ function Task() {
     })
 
     const tableHeaders = [
-        { label: 'ID', index: 'id' },
         { label: 'Title', index: 'title' },
         { label: 'Description', index: 'description' },
         { 
@@ -38,6 +37,8 @@ function Task() {
             index: 'is_completed', 
             callback: (value) => value ? <Compeleted text="Completed" /> : <Pending text="Pending" />
         },
+        { label: 'Created Date', index: 'created_date'},
+        { label: 'Updated Date', index: 'updated_date'},
     ];
 
     const closeModel = () => {
@@ -86,7 +87,7 @@ function Task() {
         setData(row);
         setOnCloseEdit(true);        
     }
-    
+
     return (
         <AuthenticatedLayout 
             user={auth.user}
