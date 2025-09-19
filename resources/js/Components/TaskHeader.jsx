@@ -52,6 +52,7 @@ export default function TaskHeader() {
                         errors={errors}
                         processing={processing}
                         heading="Add Task"
+                        btnText="Add"
                     />
                 </div>
             </Modal>

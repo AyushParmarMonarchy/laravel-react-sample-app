@@ -5,7 +5,7 @@ import TextInput from "./TextInput.jsx";
 import TextareaInput from "./TextareaInput.jsx";
 import SecondaryButton from "./SecondaryButton.jsx";
 
-export default function TaskOperation({closeModel, addTask, data, setData, errors, processing, heading}) {
+export default function TaskOperation({closeModel, addTask, data, setData, errors, processing, heading, btnText}) {
     return (
         <>
             <form onSubmit={addTask} >
@@ -42,7 +42,7 @@ export default function TaskOperation({closeModel, addTask, data, setData, error
                 </div>
                 <div className="closeModelBtn">
                     <SecondaryButton type="button" onClick={closeModel}>Close</SecondaryButton>
-                    <AddButton type = "submit" disabled={processing} > {processing ? "Saving.." : "Save" } </AddButton>
+                    <AddButton type = "submit" disabled={processing} > {processing ? `${btnText}ing...` :` ${btnText}` } </AddButton>
                 </div>
             </form>
         </>

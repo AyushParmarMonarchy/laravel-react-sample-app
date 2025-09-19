@@ -9,7 +9,7 @@ import TaskHeader from "@/Components/TaskHeader";
 import Modal from '@/Components/Modal';
 import ShowTask from "@/Components/ShowTask";
 import TaskOperation from "@/Components/TaskOperation";
-import { data } from "autoprefixer";
+
 
 function Task() {
     const { tasks, auth } = usePage().props;
@@ -59,7 +59,7 @@ function Task() {
 
     const UpdateTask = (e) => {
         e.preventDefault();
-        post(route('edit.task',`${row.id}`),{
+        post(route('edit.task',`${data.id}`),{
             onSuccess: () => {
                 reset();
                 setOnCloseEdit(false);
@@ -67,12 +67,26 @@ function Task() {
         })
     }   
 
-    function EditTask(row) {
-        setData(row);
-        setOnCloseEdit(true);   
-        UpdateTask;          
+    const DeleteTask = (id) => {
+        if(window.confirm('Are you sure want to delete task...'))
+        {
+            post(route('delete.task',`${id}`),{
+                onSuccess: () => {
+                    alert('Delete Task..');
+                }
+            })
+        }
     }
 
+    const changeStatus = (id) => {
+        post(route('status.update',`${id}`))
+    }
+
+    function EditTask(row) {
+        setData(row);
+        setOnCloseEdit(true);        
+    }
+    
     return (
         <AuthenticatedLayout 
             user={auth.user}
@@ -87,7 +101,8 @@ function Task() {
                     tableData={tasks} 
                     onView={(row) => showTask(row)}
                     onEdit={(row) => EditTask(row)}
-                    onDelete={(id) => console.log("Delete ID:", id)}
+                    onDelete={(id) => DeleteTask(id)}
+                    changeStatus={(id) => changeStatus(id)}
                 />
                 <Modal show={onClose} onClose={closeModel}  className="formModal">
                     {selectedTask && (
@@ -98,16 +113,17 @@ function Task() {
                 </Modal>
 
                 <Modal show={onCloseEdit} onClose={closeModelEdit} className="formModal">
-                    {selectedTask && (
+                    {data && (
                         <div className="formContent">
                             <TaskOperation 
                                 closeModel={closeModelEdit}
-                                addTask={EditTask}
+                                addTask={UpdateTask}
                                 data={data}
                                 setData={setData}
                                 errors={errors}
                                 processing={processing}
                                 heading="Update Task"
+                                btnText="Update"
                             />
                         </div>
                     )}

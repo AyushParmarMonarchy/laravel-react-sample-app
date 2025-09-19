@@ -5,8 +5,9 @@ export default class Table extends React.Component {
         super(props);
     }
 
+
     getTableRow(data, rowIndex) {
-        const {tableHeaders, onView, onDelete, onEdit} = this.props;
+        const {tableHeaders, onView, onDelete, onEdit, changeStatus} = this.props;
         return (
             <tr key={rowIndex} className='tbodyTrText'>
                 {tableHeaders.map((header, colIndex) => {
@@ -22,7 +23,7 @@ export default class Table extends React.Component {
 
                     return (
                         <>
-                            <td className="px-4 py-4 text-nowrap " key={colIndex}>
+                            <td className="px-4 py-4 text-nowrap " key={colIndex} onDoubleClick={() => changeStatus(data.id)}>
                                 {React.isValidElement(value) ? value : String(value)}
                             </td>                        
                         </>

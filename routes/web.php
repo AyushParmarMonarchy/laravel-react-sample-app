@@ -50,7 +50,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/task',[TaskController::class, 'Show'])-> name('task.all');
     Route::post('/task-add',[TaskController::class, 'store'])-> name('add.task');
-    Route::post('/task-edit',[TaskController::class, 'edit'])-> name('edit.task');
+    Route::post('/task-edit/{id}',[TaskController::class, 'edit'])-> name('edit.task');
+    Route::post('/task-delete/{id}',[TaskController::class, 'delete'])-> name('delete.task');
+    Route::post('/task-status-update/{id}',[TaskController::class, 'statusUpdate'])-> name('status.update');
 });
 
 require __DIR__.'/auth.php';
